@@ -1,0 +1,108 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+  padding: 20px 0; /* вертикальные отступы */
+}
+
+.header-inner {
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  cursor: pointer; /* при наведении будет рука */
+}
+
+.logo h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.nav a:hover {
+  color: #666;
+}
+
+.phone a {
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100; /* выше меню */
+}
+
+.burger span {
+  width: 25px;
+  height: 3px;
+  background-color: #000;
+}
+
+/* адаптивность */
+/* скрываем меню на мобильных */
+.nav {
+  display: flex;
+  gap: 30px;
+}
+
+/* мобильная версия */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  @media (max-width: 768px) {
+    .nav {
+      position: absolute;
+      top: 100%; /* меню сразу под header */
+      left: 0;
+      right: 0;
+      background-color: rgba(255, 255, 255, 0.95);
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      overflow: hidden; /* скрываем лишнее */
+      max-height: 0; /* изначально спрятано */
+      opacity: 0; /* прозрачное */
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      z-index: 999;
+    }
+
+    .nav.active {
+      max-height: 300px; /* раскрываем */
+      opacity: 1; /* делаем видимым */
+      padding: 20px 0; /* добавляем отступы при открытии */
+    }
+  }
+}

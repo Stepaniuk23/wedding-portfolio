@@ -1,0 +1,76 @@
+.about {
+  margin: 80px 0; /* отступ сверху и снизу */
+  padding: 40px 0; /* внутренний отступ для контента */
+  background: #fff; /* можно оставить белый фон */
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* центрируем секцию */
+  margin: 0 auto; /* выравниваем по центру */
+  padding: 60px 20px;
+  gap: 40px; /* расстояние между фото и текстом */
+}
+
+.about-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  max-width: 300px; /* ограничиваем ширину фото */
+  border-radius: 8px;
+}
+
+.about-content {
+  flex: 2;
+}
+
+.about-content h2 {
+  font-size: 2.4rem; /* увеличили заголовок */
+  font-weight: 300;
+  margin-bottom: 25px;
+}
+
+.about-content p {
+  font-size: 1.3rem; /* увеличили текст */
+  color: #444;
+  line-height: 1.8;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    max-width: 80%;
+    margin-bottom: 20px;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+}
+
+/* Счетчики */
+.counters {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.counter-item {
+  text-align: center;
+}
+
+.counter-item span {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}

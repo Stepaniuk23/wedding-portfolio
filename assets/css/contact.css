@@ -1,0 +1,92 @@
+.contact {
+  max-width: 1200px; /* такая же ширина, как у About */
+  margin: 0 auto; /* центрируем секцию */
+  padding: 60px 20px;
+  background-color: #fff;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap; /* перенос элементов при нехватке места */
+  gap: 40px;
+}
+
+.contact-image {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-image img {
+  width: 100%;
+  height: auto;
+  max-width: 400px; /* ограничиваем максимальную ширину */
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 280px; /* чтобы форма не сжималась слишком сильно */
+  box-sizing: border-box;
+}
+
+.contact-form h2 {
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #999;
+}
+
+.contact-form button {
+  padding: 15px;
+  font-size: 1rem;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #444;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-image img {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .contact-form h2 {
+    text-align: center;
+  }
+}
