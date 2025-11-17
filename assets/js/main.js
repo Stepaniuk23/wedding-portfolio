@@ -41,7 +41,7 @@ function typeEffect() {
   if (i < text.length) {
     heroTitle.textContent += text.charAt(i);
     i++;
-    setTimeout(typeEffect, 100); // скорость печати (100мс)
+    setTimeout(typeEffect, 100);
   }
 }
 typeEffect();
@@ -83,7 +83,7 @@ window.addEventListener("scroll", () => {
 });
 
 // ===== Masonry Gallery =====
-document.addEventListener("DOMContentLoaded", () => {
+window.onload = () => {
   const grid = document.querySelector(".gallery-grid");
   const msnry = new Masonry(grid, {
     itemSelector: ".grid-item",
@@ -92,10 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
     gutter: 0,
   });
 
-  imagesLoaded(grid).on("progress", () => {
+  imagesLoaded(grid).on("always", () => {
     msnry.layout();
   });
-});
+};
 
 // ===== Lightbox Functionality =====
 document.addEventListener("DOMContentLoaded", () => {
@@ -142,8 +142,14 @@ document.addEventListener("DOMContentLoaded", () => {
 // ===== Contact Form Validation =====
 import emailjs from "@emailjs/browser";
 
+// Берём ключи из .env
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+// Инициализация EmailJS с ключом из .env
 emailjs.init({
-  publicKey: "Cvdh6NlpQh3Dy4kvN",
+  publicKey: PUBLIC_KEY,
 });
 
 const form = document.getElementById("contact-form");
@@ -153,7 +159,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   emailjs
-    .sendForm("service_xytt5mw", "template_yerak0a", form)
+    .sendForm(SERVICE_ID, TEMPLATE_ID, form)
     .then(() => {
       status.innerText = "Message sent successfully!";
     })
